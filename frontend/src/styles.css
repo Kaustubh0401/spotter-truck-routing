@@ -1,0 +1,288 @@
+:root {
+  --ink: #1c2733;
+  --muted: #5b6b7a;
+  --border: #d5dde4;
+  --panel: #f7f9fb;
+  --accent: #14509e;
+  --accent-dark: #0f3d78;
+  --error-bg: #fdecea;
+  --error-ink: #7a1f1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 20px 12px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 650;
+}
+
+.app-header p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plan-form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plan-form input,
+.plan-form select {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.plan-form button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.plan-form button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.plan-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.error-box {
+  background: var(--error-bg);
+  color: var(--error-ink);
+  border: 1px solid #f2c4c0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.recommendation {
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+  padding: 12px 14px;
+  border-radius: 0 8px 8px 0;
+}
+
+.recommendation p {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.route-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.route-card {
+  font: inherit;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.route-card:hover {
+  border-color: #aebcc8;
+}
+
+.route-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.route-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.route-swatch {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-dark);
+  background: #e3ecf7;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.route-card-line {
+  font-size: 13.5px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.legend ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.map-area {
+  min-width: 0;
+}
+
+.map {
+  height: 560px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+@media (max-width: 860px) {
+  .map {
+    height: 420px;
+  }
+}
+
+.heatmap-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.heatmap-controls input[type="range"] {
+  flex: 1;
+}
+
+.heat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.heat-time {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 150px;
+  text-align: right;
+}
+
+.empty-state {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 40px 32px;
+  background: var(--panel);
+}
+
+.empty-state h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.empty-state p {
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.app-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+}
